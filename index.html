@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+</head>
+<body>
+<title>Del proceso a la mejora</title>
+<meta name="claude:search" content="Clase interactiva de cierre de Gestión por Procesos con el ciclo PHVA: caso de una pizzería a domicilio con jerarquía de procesos, cadena de valor, objetivo SMART, BPMN, jerarquía documental, KPI semaforizados, Pareto, 5 porqués, plan de mejora y reto final.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=JetBrains+Mono:wght@500&family=Manrope:wght@400;600;800&display=swap">
+<style>
+/* Layout: cabecera navy, ruta de pasos fija, una columna de 1000px */
+:root{--bg:#FFFFFF;--tint:#F4F7FA;--tint2:#EAF0F5;--ink:#12203A;--ink2:#4A5A72;--line:#DCE4EC;--navy:#0F2A4D;--deep:#081A30;--accent:#F2712B;--accent2:#D8591A;--head:#0F2A4D;--ok:#1E8E5A;--warn:#E3A008;--bad:#C4432E;
+--fd:'Bricolage Grotesque',system-ui,sans-serif;--fb:'Manrope',system-ui,sans-serif;--fm:'JetBrains Mono',ui-monospace,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#081A30;--tint:#0E2440;--tint2:#15304F;--ink:#EAF0F5;--ink2:#A9BBD0;--line:#284463;--head:#9CC3F0;--ok:#35B578;--warn:#F0B429;--bad:#E8705C;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#081A30;--tint:#0E2440;--tint2:#15304F;--ink:#EAF0F5;--ink2:#A9BBD0;--line:#284463;--head:#9CC3F0;--ok:#35B578;--warn:#F0B429;--bad:#E8705C;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 var(--fb)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+.wrap{max-width:1040px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header{background:#0F2A4D;color:#fff;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:env(safe-area-inset-top,0px)}
+header .wrap{padding-block:40px;display:flex;gap:28px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+header .t{flex:1 1 420px;min-width:0}
+header p{margin:0;color:#C9D6E6;max-width:56ch}
+h1,h2,h3{font-family:var(--fd);line-height:1.15;text-wrap:balance;margin:0}
+h1{font-size:clamp(2rem,6vw,3.2rem);font-weight:800;margin-bottom:12px}
+h2{font-size:1.7rem;color:var(--head);margin:8px 0}
+h3{font-size:1.15rem;color:var(--head);margin-bottom:6px}
+.lamp{display:flex;flex-direction:column;gap:12px;background:#081A30;padding:14px;border-radius:40px}
+.lamp i{width:44px;height:44px;border-radius:50%;display:block}
+nav{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);border-bottom:1px solid var(--line);z-index:5}
+nav .wrap{display:flex;gap:4px;overflow-x:auto}
+nav button{background:none;border:0;border-bottom:3px solid transparent;color:var(--ink2);font:800 .95rem var(--fb);padding:14px 12px;cursor:pointer;white-space:nowrap}
+nav button[aria-selected="true"]{color:var(--ink);border-color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+main{padding-block:28px 56px}
+section{display:flex;flex-direction:column;gap:22px}
+p{margin:0;max-width:68ch}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
+.box{background:var(--tint);border:1px solid var(--line);border-radius:12px;padding:18px;min-width:0}
+ol.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+ol.steps li{counter-increment:s;position:relative;padding:0 0 20px 56px}
+ol.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:38px;height:38px;border-radius:50%;background:#0F2A4D;color:#fff;border:2px solid var(--accent);display:grid;place-items:center;font:500 1rem var(--fm)}
+.ex{color:var(--ink2);font-size:.9rem}
+label{display:block;font-weight:600;font-size:.88rem;min-width:0}
+input,select{width:100%;margin-top:4px;padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit}
+.btn{background:#D8591A;color:#fff;border:0;border-radius:8px;padding:10px 18px;font:800 .9rem var(--fb);cursor:pointer;align-self:flex-start}
+pre{font:500 .82rem/1.7 var(--fm);background:var(--tint2);border-radius:8px;padding:12px;margin:8px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.tablew{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:.92rem}
+th,td{border:1px solid var(--line);padding:10px;text-align:left;vertical-align:top}
+th{background:var(--tint2)}
+.pill{display:inline-flex;align-items:center;gap:7px;font-weight:800;font-size:.85rem}
+.pill::before{content:"";width:14px;height:14px;background:var(--c);border-radius:50%}
+.pill.warn::before{border-radius:2px;transform:rotate(45deg);width:12px;height:12px}
+.pill.bad::before{border-radius:2px}
+.ok{--c:var(--ok)}.warn{--c:var(--warn)}.bad{--c:var(--bad)}
+.result{border:3px solid var(--c);border-radius:12px;padding:18px}
+.band{display:flex;height:16px;border-radius:8px;margin:22px 0 6px;position:relative}
+.band span{height:100%}
+.band b{position:absolute;top:-7px;width:4px;height:30px;background:var(--ink);margin-left:-2px}
+.axis{display:flex;justify-content:space-between;font:500 .75rem var(--fm);color:var(--ink2)}
+.kpis{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr))}
+.kpi{text-align:left;background:var(--tint);color:var(--ink);border:1px solid var(--line);border-top:6px solid var(--c);border-radius:12px;padding:14px;cursor:pointer;font:inherit;display:flex;flex-direction:column;gap:6px;min-width:0}
+.kpi[aria-pressed="true"]{outline:3px solid var(--accent)}
+.kpi strong{font:800 2rem var(--fd);font-variant-numeric:tabular-nums}
+.kpi small{color:var(--ink2)}
+svg{width:100%;height:auto;display:block}
+svg text{fill:var(--ink2);font:500 12px var(--fm)}
+@media (max-width:560px){.lamp{flex-direction:row}.lamp i{width:22px;height:22px}}
+.opt{display:block;width:100%;text-align:left;margin-top:8px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit;cursor:pointer}
+.opt.right{border:3px solid var(--ok)}.opt.wrong{border:3px solid var(--bad)}
+.note{border-left:4px solid var(--accent);padding:4px 0 4px 14px}
+
+textarea{width:100%;margin-top:4px;padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit;resize:vertical}
+.ghost{background:none;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:10px 18px;font:800 .9rem var(--fb);cursor:pointer}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.flow{display:flex;flex-wrap:wrap;gap:8px}
+.flow span{background:var(--tint2);border-left:5px solid var(--accent);border-radius:6px;padding:8px 12px;font-weight:600;font-size:.9rem}
+.periods{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.periods input{padding:8px 4px;text-align:center}
+@media (max-width:560px){.periods{grid-template-columns:repeat(3,minmax(0,1fr))}}
+details.box summary{cursor:pointer;font:800 1.05rem var(--fd);color:var(--head)}
+.check label{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:1rem;margin-top:8px}
+.check input{width:auto;margin-top:6px}
+
+.item{display:grid;grid-template-columns:1fr minmax(0,220px);gap:10px;align-items:center;border-bottom:1px solid var(--line);padding:8px 0}
+.item select{margin:0}.item small{grid-column:1/-1}
+@media (max-width:560px){.item{grid-template-columns:1fr}}
+.bar{display:grid;grid-template-columns:minmax(0,170px) 1fr 92px;gap:8px;align-items:center;margin-top:8px;font-size:.88rem}
+.bar i{display:block;height:18px;border-radius:4px;background:var(--accent)}
+.bar b{font:500 .78rem var(--fm);text-align:right}
+.bpmn{overflow-x:auto}.bpmn svg{min-width:720px}
+.bpmn .b{fill:var(--bg);stroke:var(--head);stroke-width:2}.bpmn .l{fill:none;stroke:var(--line);stroke-width:2}
+.bpmn .f{fill:none;stroke:var(--ink2);stroke-width:2;marker-end:url(#ar)}.bpmn text{fill:var(--ink);font:600 12px var(--fb)}
+</style>
+<header><div class="wrap"><div class="t"><h1>Del proceso a la mejora</h1>
+<p>Gestión por Procesos, clase de cierre. Un caso, el ciclo PHVA completo y todo lo aprendido en el curso.</p></div></div></header>
+<nav><div class="wrap" role="tablist">
+<button role="tab" data-t="caso">El caso</button><button role="tab" data-t="planear">Planear</button><button role="tab" data-t="hacer">Hacer</button><button role="tab" data-t="verificar">Verificar</button><button role="tab" data-t="actuar">Actuar</button><button role="tab" data-t="cierre">Cierre</button>
+</div></nav>
+<main class="wrap">
+
+<section id="s-caso">
+<p class="note"><b>No se puede mejorar lo que no se puede medir. No se puede medir lo que no está definido.</b> Hoy van a definir, medir y mejorar un proceso.</p>
+<div><h2>Sabor a Tiempo, pizzería a domicilio</h2>
+<p>Recibe pedidos por teléfono y WhatsApp y promete entregar en 40 minutos. Las ventas crecieron y los problemas también. Caso ficticio.</p></div>
+<div class="grid">
+<div class="box">Las entregas tardan cada vez más y los clientes llaman a reclamar.</div>
+<div class="box">Cada persona toma el pedido a su manera. Nada está escrito.</div>
+<div class="box">Caja, cocina y reparto se culpan cuando algo falla.</div>
+<div class="box">La dueña registra datos desde hace seis semanas, pero no sabe qué hacer con ellos.</div>
+</div>
+<div class="box"><h3>Diagnóstico inicial</h3><div data-c="diag"></div></div>
+<button class="btn" data-go="planear">Empezar: Planear</button>
+</section>
+
+<section id="s-planear">
+<div><h2>Planear: qué proceso importa y qué queremos lograr</h2><p>Antes de tocar un proceso se entiende dónde está y qué aporta. La jerarquía dice qué tipo de proceso es, la cadena de valor muestra dónde genera valor y el objetivo SMART fija el resultado esperado.</p></div>
+<div class="box"><h3>Jerarquía de procesos</h3><div data-c="jer"></div></div>
+<div class="box"><h3>Cadena de valor</h3><div data-c="val"></div></div>
+<div class="box"><h3>Objetivo SMART para las entregas</h3>
+<p><b>Hoy la entrega promedia 57 minutos. ¿Cómo redactarían el objetivo? Revisen S, M, A, R y T.</b></p><details style="margin-top:8px"><summary style="cursor:pointer;color:var(--head);font-weight:800">Ver una respuesta posible</summary><div style="margin-top:8px">Reducir el tiempo promedio de entrega de 57 a 40 minutos, estandarizando la toma de pedidos y coordinando al repartidor durante la preparación, para cumplir la promesa al cliente, en tres meses.</div></details></div>
+<button class="btn" data-go="hacer">Siguiente: Hacer</button>
+</section>
+
+<section id="s-hacer">
+<div><h2>Hacer: cómo se ejecuta y dónde está escrito</h2><p>Este es el proceso de atención de pedidos tal como ocurre hoy. En BPMN los círculos son eventos, los rectángulos son tareas, el rombo es una compuerta y los carriles muestran quién hace cada cosa. Los documentos dejan escrito cómo debe hacerse.</p></div>
+<div class="box bpmn"><svg viewBox="0 0 900 330" role="img" aria-label="Diagrama BPMN. Caja recibe el pedido y revisa si los datos están completos; si no, vuelve a llamar. Luego cocina prepara y hornea, y reparto busca repartidor y entrega.">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--ink2)"/></marker></defs>
+<path class="l" d="M2 2H898V328H2zM40 2V328M40 112H898M40 222H898"/>
+<text transform="translate(26 85) rotate(-90)">Caja</text><text transform="translate(26 195) rotate(-90)">Cocina</text><text transform="translate(26 305) rotate(-90)">Reparto</text>
+<circle class="b" cx="75" cy="57" r="16"/><text x="55" y="95">Pedido</text>
+<path class="f" d="M91 57H119"/><rect class="b" x="120" y="32" width="120" height="50" rx="8"/><text x="180" y="61" text-anchor="middle">Tomar pedido</text>
+<path class="f" d="M240 57H274"/><path class="b" d="M300 31L326 57L300 83L274 57Z"/><text x="300" y="62" text-anchor="middle">X</text><text x="308" y="97">¿Datos completos?</text>
+<path class="f" d="M326 57H399"/><text x="338" y="50">No</text><rect class="b" x="400" y="32" width="130" height="50" rx="8"/><text x="465" y="61" text-anchor="middle">Llamar al cliente</text>
+<path class="f" d="M465 32V14H180V31"/><path class="f" d="M300 83V142"/><text x="308" y="135">Sí</text>
+<rect class="b" x="240" y="143" width="120" height="50" rx="8"/><text x="300" y="172" text-anchor="middle">Preparar pizza</text>
+<path class="f" d="M360 168H399"/><rect class="b" x="400" y="143" width="120" height="50" rx="8"/><text x="460" y="172" text-anchor="middle">Hornear</text>
+<path class="f" d="M520 168H560V252"/><rect class="b" x="500" y="253" width="130" height="50" rx="8"/><text x="565" y="282" text-anchor="middle">Buscar repartidor</text>
+<path class="f" d="M630 278H669"/><rect class="b" x="670" y="253" width="120" height="50" rx="8"/><text x="730" y="282" text-anchor="middle">Entregar</text>
+<path class="f" d="M790 278H833"/><circle class="b" cx="850" cy="278" r="16" style="stroke-width:5"/><text x="850" y="315" text-anchor="middle">Entregado</text>
+</svg></div>
+<div class="box"><h3>Lea el diagrama</h3><div data-c="bpm"></div>
+<div style="margin-top:14px"><p><b>¿Qué cambiarían en el diagrama para acortar el tiempo?</b></p><details style="margin-top:8px"><summary style="cursor:pointer;color:var(--head);font-weight:800">Ver una respuesta posible</summary><div style="margin-top:8px">Coordinar al repartidor en paralelo con la preparación, usando una compuerta paralela, y definir qué datos son obligatorios al tomar el pedido para evitar la segunda llamada.</div></details></div></div>
+<div class="box"><h3>Jerarquía documental</h3><p class="ex">Ubique cada documento que la pizzería debería tener.</p><div data-c="doc"></div></div>
+<button class="btn" data-go="verificar">Siguiente: Verificar</button>
+</section>
+
+<section id="s-verificar">
+<div><h2>Verificar: ¿el proceso está cumpliendo?</h2><p>Un KPI se compara con una meta (verde) y una alerta (desde donde pasa a rojo), y se lee junto con su tendencia. Aquí hay seis semanas de datos. Acuerden la meta y la alerta de cada indicador antes de mirar el color. Los valores escritos son una propuesta que pueden cambiar.</p></div>
+<div class="tablew"><table id="limites"></table></div>
+<p id="resumen" aria-live="polite"></p>
+<div class="kpis" id="kpis"></div>
+<div class="box"><p><b>¿Qué indicador atenderían primero y por qué?</b></p><details style="margin-top:8px"><summary style="cursor:pointer;color:var(--head);font-weight:800">Ver una respuesta posible</summary><div style="margin-top:8px">El tiempo de entrega, porque está en rojo, empeora y afecta directamente al cliente. Junto a él, los datos completos del pedido, que anticipan parte del atraso.</div></details></div>
+<button class="btn" data-go="actuar">Siguiente: Actuar</button>
+</section>
+
+<section id="s-actuar">
+<div><h2>Actuar: encontrar la causa, cambiar y estandarizar</h2><p>El semáforo muestra el síntoma. Pareto ayuda a elegir la causa que más pesa, los 5 porqués llegan a su origen y el nuevo estándar evita que vuelva.</p></div>
+<div class="box"><h3>Pareto de 46 pedidos atrasados</h3><div id="pareto"></div><p class="ex" style="margin-top:10px">A la derecha, cantidad y porcentaje acumulado.</p></div>
+<div class="box"><h3>5 porqués sobre la causa principal</h3><p><b>¿Por qué hay direcciones incompletas o erradas? Pregunten cinco veces antes de abrir la respuesta.</b></p><details style="margin-top:8px"><summary style="cursor:pointer;color:var(--head);font-weight:800">Ver una respuesta posible</summary><div style="margin-top:8px"><ol><li>¿Por qué llega tarde el pedido? El repartidor no encuentra la casa.</li><li>¿Por qué? La dirección está incompleta.</li><li>¿Por qué? Cada persona anota lo que cree necesario.</li><li>¿Por qué? No hay un formato con campos obligatorios.</li><li>¿Por qué? Nunca se definió ni documentó la toma del pedido.</li></ol></div></details></div>
+<div class="box"><h3>Plan de mejora</h3><p><b>¿Qué harían, quién, para cuándo, cómo lo comprueban y qué estandarizan?</b></p><details style="margin-top:8px"><summary style="cursor:pointer;color:var(--head);font-weight:800">Ver una respuesta posible</summary><div style="margin-top:8px"><p><b>Acción:</b> formato de pedido con dirección, referencia y ubicación obligatorias, más un instructivo.</p><p><b>Responsable y plazo:</b> jefe de caja, dos semanas.</p><p><b>Comprobación:</b> datos completos en 98 % o más y menor tiempo de entrega.</p><p><b>Si funciona:</b> se actualizan el procedimiento, el instructivo, el formato y el BPMN.</p><p><b>Si no funciona:</b> verificar que el formato se use y volver al Pareto.</p></div></details></div>
+<p class="note">Al actualizar el estándar termina una vuelta del PHVA y empieza la siguiente.</p>
+<button class="btn" data-go="cierre">Ir al cierre</button>
+</section>
+
+<section id="s-cierre">
+<div><h2>Cierre del curso</h2><p>Este fue el recorrido.</p></div>
+<div class="tablew"><table><tr><th>Fase</th><th>Lo que usaron</th><th>Pregunta que responde</th></tr>
+<tr><td><b>Planear</b></td><td>Enfoque sistémico, estructuras, jerarquía, cadena de valor, SMART</td><td>¿Qué proceso importa y qué queremos lograr?</td></tr>
+<tr><td><b>Hacer</b></td><td>Mapeo, BPMN, gestión y jerarquía documental</td><td>¿Cómo se ejecuta y dónde está escrito?</td></tr>
+<tr><td><b>Verificar</b></td><td>KPI, semaforización, tablero</td><td>¿Está cumpliendo?</td></tr>
+<tr><td><b>Actuar</b></td><td>Pareto, 5 porqués, mejora continua</td><td>¿Qué cambiamos y qué estandarizamos?</td></tr></table></div>
+<div class="box"><h3>Reto final</h3><div data-c="fin"></div></div>
+<div class="box"><h3>Para conversar antes de irse</h3><p>¿Qué proceso de su trabajo o de su vida diaria mejorarían, y cuál sería el primer paso?</p></div>
+<div class="box" style="background:#0F2A4D;color:#fff;border:0"><p style="font:600 1.3rem/1.4 var(--fd)">Con un tablero, un proceso llega a estar gestionado. Cuando se actúa sobre lo que muestra, empieza a optimizarse.</p><p style="margin-top:8px;color:#C9D6E6">Gracias por su trabajo en este curso. Ing. Marcela Medina B., M.Sc.</p></div>
+</section>
+</main>
+<script>const $=id=>document.getElementById(id);
+const esc=t=>String(t??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const KEY='phva-cierre';
+let S={v:{},q:{},lim:[[40,45],[3,6],[90,80],[98,95]]};
+try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.lim)S=s}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+
+/* actividades de clasificación: [enunciado, opciones, índice correcto, explicación] */
+const JER=['Estratégico','Operativo','De apoyo'],VAL=['Logística interna','Operaciones','Logística externa','Marketing y ventas','Servicio postventa','Actividad de soporte'],DOC=['Política','Manual','Procedimiento','Instructivo','Formato','Registro'];
+const A={
+diag:[['¿Qué enfoque predomina?',['Funcional','Por procesos'],0,'Cada área cuida lo suyo y nadie mira el flujo completo.'],
+['¿En qué nivel de madurez está?',['Inicial','Definido','Gestionado','Optimizado'],0,'No hay procesos documentados y el resultado depende de quién atienda.'],
+['Los reclamos de clientes son, para el sistema,',['una entrada de retroalimentación','un límite','un subproceso'],0,'Informan sobre las salidas y permiten corregir.']],
+jer:[['Definir la estrategia de expansión',JER,0,'Marca la dirección a largo plazo.'],['Atender y entregar pedidos',JER,1,'Produce y entrega lo que paga el cliente.'],['Comprar insumos',JER,2,'Abastece a la operación.'],['Contratar y capacitar personal',JER,2,'Da soporte a los demás procesos.']],
+val:[['Recibir y almacenar ingredientes',VAL,0,'Ingreso y almacenamiento de materia prima.'],['Preparar y hornear',VAL,1,'Transforma insumos en producto.'],['Llevar el pedido al domicilio',VAL,2,'Distribuye el producto final.'],['Publicar promociones',VAL,3,'Impulsa la venta.'],['Resolver reclamos',VAL,4,'Atiende después de la venta.'],['Dar mantenimiento al sistema de pedidos',VAL,5,'Desarrollo tecnológico que sostiene las actividades primarias.']],
+bpm:[['El rombo con X es una compuerta',['exclusiva','paralela','inclusiva'],0,'Solo se sigue un camino.'],['Caja, Cocina y Reparto son',['carriles','eventos','artefactos'],0,'Separan responsables dentro de la misma organización.'],['El repartidor se busca cuando la pizza ya salió del horno. ¿Qué mejora convendría?',['Una compuerta paralela para buscarlo mientras se prepara','Otro evento de inicio','Quitar el evento de fin'],0,'Dos actividades en paralelo reducen la espera.']],
+doc:[['"Todo cliente recibe su pedido correcto y en el tiempo prometido"',DOC,0,'Es una directriz general.'],['Compilado de los procedimientos de la pizzería',DOC,1,'Reúne los procedimientos.'],['Pasos para atender un pedido, de la llamada a la entrega',DOC,2,'Describe cómo se ejecuta el proceso.'],['Cómo registrar una dirección en el sistema',DOC,3,'Detalla una tarea puntual.'],['Hoja en blanco para tomar pedidos',DOC,4,'Sirve para recoger datos.'],['Hojas de pedidos llenas de la semana',DOC,5,'Son evidencia de lo ejecutado.']],
+fin:[['La cocina acelera y reparto no da abasto. ¿Qué principio se ignoró?',['Interdependencia','Departamentalización','Retención documental'],0,'Un cambio en una parte afecta a las demás.'],['¿Qué va primero?',['Definir el proceso','Semaforizar','Automatizar'],0,'Sin definición no hay qué medir.'],['Un indicador en rojo es',['una señal para investigar la causa','una sanción al responsable','un error del tablero'],0,'El color señala dónde mirar.'],['La mejora funcionó. ¿Qué sigue?',['Estandarizar y seguir midiendo','Cerrar el tema','Bajar la meta'],0,'Actualizar el estándar sostiene el resultado.']]};
+/* rota las opciones para que la correcta no quede siempre primera */
+function act(key){const box=document.querySelector(`[data-c="${key}"]`);
+ box.innerHTML=A[key].map(([q,o,c,w],i)=>{const id=key+i,n=o.length,shift=o===JER||o===VAL||o===DOC?0:(i+1)%n;
+ return`<div class="item"><label for="${id}">${esc(q)}</label><select id="${id}" data-q="${id}"><option value="">Elegir</option>${o.map((_,j)=>{const k=(j+shift)%n;return`<option value="${k}">${esc(o[k])}</option>`}).join('')}</select><small id="f-${id}" aria-live="polite"></small></div>`}).join('');
+ A[key].forEach((_,i)=>{const id=key+i;$(id).value=S.q[id]??'';fb(id)})}
+function fb(id){const m=id.match(/^([a-z]+)(\d+)$/),[,o,c,w]=A[m[1]][m[2]],v=S.q[id],f=$('f-'+id);
+ f.innerHTML=v===undefined||v===''?'':+v===c?`<span class="pill ok">Correcto</span> ${esc(w)}`:'<span class="pill bad">Revise</span> Pruebe otra opción.'}
+
+/* indicadores */
+const K=[{n:'Tiempo de entrega',u:'min',dir:'min',d:[48,50,52,53,55,57]},{n:'Pedidos con errores',u:'%',dir:'min',d:[9,8,8,7,6,5]},{n:'Clientes satisfechos',u:'%',dir:'max',d:[91,89,86,84,82,78]},{n:'Pedidos con datos completos',u:'%',dir:'max',d:[93,92,90,89,87,85]}];
+const LAB={ok:'Verde',warn:'Amarillo',bad:'Rojo',nd:'Revisar límites'},TR={up:'Mejora',eq:'Estable',down:'Empeora'};
+const pill=s=>`<span class="pill ${s}">${LAB[s]}</span>`;
+function ev(i){const k=K[i],[m,a]=S.lim[i],mx=k.dir==='max',v=k.d[5];
+ if(m===''||a===''||(mx?+a>+m:+a<+m))return{v,s:'nd',tr:'eq'};
+ const diff=(v-k.d[3])*(mx?1:-1),min=Math.abs(m-a)*.2;
+ return{v,s:(mx?v>=+m:v<=+m)?'ok':(mx?v>=+a:v<=+a)?'warn':'bad',tr:diff>min?'up':diff<-min?'down':'eq'}}
+function spark(d){const lo=Math.min(...d),hi=Math.max(...d),y=v=>52-(v-lo)/(hi-lo||1)*40;
+ return`<svg viewBox="0 0 270 62" role="img" aria-label="Seis semanas: ${d.join(', ')}"><polyline points="${d.map((v,i)=>(15+i*48)+','+y(v)).join(' ')}" fill="none" stroke="var(--accent)" stroke-width="3"/>${d.map((v,i)=>`<circle cx="${15+i*48}" cy="${y(v)}" r="4" fill="var(--accent)"/>`).join('')}</svg>`}
+const um=(k,v)=>v+(k.u==='%'?' %':' '+k.u);
+function board(){$('kpis').innerHTML=K.map((k,i)=>{const e=ev(i);return`<div class="kpi ${e.s==='nd'?'':e.s}" style="cursor:default"><span>${k.n}</span><strong>${um(k,e.v)}</strong>${spark(k.d)}<small>Semanas 1 a 6: ${k.d.join(', ')}</small><span>${pill(e.s)} · ${TR[e.tr]}</span></div>`}).join('');
+ $('resumen').innerHTML=['ok','warn','bad'].map(s=>`${pill(s)}: <b>${K.filter((_,i)=>ev(i).s===s).length}</b>`).join(' &nbsp; ')}
+$('limites').innerHTML='<tr><th>Indicador</th><th>Sentido</th><th>Meta</th><th>Alerta</th></tr>'+K.map((k,i)=>`<tr><td>${k.n}</td><td>${k.dir==='max'?'Más es mejor':'Menos es mejor'}</td>${[0,1].map(j=>`<td><input type="number" id="l${i}${j}" data-l="${i}" data-j="${j}" aria-label="${j?'Alerta':'Meta'} de ${k.n}" value="${esc(S.lim[i][j])}"></td>`).join('')}</tr>`).join('');
+
+const P=[['Dirección incompleta o errada',18],['Horno saturado',12],['No hay repartidor disponible',8],['Falta un ingrediente',5],['Otras',3]];
+let ac=0;$('pareto').innerHTML=P.map(([n,c])=>{ac+=c;return`<div class="bar"><span>${n}</span><div><i style="width:${c/18*100}%"></i></div><b>${c} · ${Math.round(ac/46*100)} %</b></div>`}).join('');
+
+const tabs=[...document.querySelectorAll('nav button')];
+function show(t){if(!$('s-'+t))t='caso';tabs.forEach(b=>{const on=b.dataset.t===t;b.setAttribute('aria-selected',on);$('s-'+b.dataset.t).hidden=!on;if(on)b.parentNode.scrollLeft=b.offsetLeft-60});}
+document.addEventListener('click',e=>{const b=e.target.closest('button'),t=b&&(b.dataset.t||b.dataset.go);if(!t)return;show(t);try{history.replaceState(null,'','#'+t)}catch(x){}scrollTo(0,document.querySelector('header').offsetHeight)});
+document.addEventListener('input',e=>{const x=e.target,d=x.dataset;
+ if(d.q){S.q[d.q]=x.value;fb(d.q)}else if(d.l!==undefined){S.lim[+d.l][+d.j]=x.value;board()}
+ save()});
+Object.keys(A).forEach(act);board();
+addEventListener('hashchange',()=>show(location.hash.slice(1)));show(location.hash.slice(1));
+</script>
+</body>
+</html>
